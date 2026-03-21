@@ -64,22 +64,39 @@ export default function App() {
             {/* Controls */}
             <div className="flex flex-col md:flex-row gap-4">
 
-              <select
-                value={language}
-                onChange={(e) => setLanguage(e.target.value)}
-                className="
-                  px-4 py-2 rounded-xl 
-                  border border-emerald-400/50 dark:border-emerald-700/50
-                  bg-white dark:bg-neutral-900
-                  focus:outline-none focus:ring-2 focus:ring-emerald-500
-                  transition
-                "
-              >
-                <option value="python">Python</option>
-                <option value="php">PHP</option>
-                <option value="cpp">C++</option>
-                <option value="javascript">JavaScript</option>
-              </select>
+              <div className="relative w-full md:w-56">
+                <select
+                  value={language}
+                  onChange={(e) => setLanguage(e.target.value)}
+                  className="
+                    appearance-none w-full
+                    px-4 py-2 pr-10 rounded-xl
+                    border border-emerald-500/60 dark:border-emerald-700/60
+                    bg-white dark:bg-neutral-900
+                    text-gray-800 dark:text-white
+                    font-medium
+                    shadow-sm
+
+                    focus:outline-none
+                    focus:ring-2 focus:ring-emerald-500
+                    focus:border-emerald-500
+
+                    hover:border-emerald-500
+                    transition-all duration-200
+                    cursor-pointer
+                  "
+                >
+                  <option value="python">🐍 Python</option>
+                  <option value="php">🐘 PHP</option>
+                  <option value="cpp">⚙️ C++</option>
+                  <option value="javascript">🟨 JavaScript</option>
+                </select>
+
+                {/* Custom Arrow */}
+                <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-emerald-500">
+                  ▼
+                </div>
+              </div>
 
               <button
                 onClick={handleAnalyze}
