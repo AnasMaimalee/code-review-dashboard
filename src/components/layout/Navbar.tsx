@@ -1,124 +1,42 @@
-import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { useState } from "react";
+import { Menu, X, Code2 } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
-
-const navItems = [
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "experience", label: "Experience"},
-  { id: "projects", label: "Projects" },
-  { id: "open-source", label: "Open Source"},
-  { id: "education", label: "Education" },
-  { id: "contact", label: "Contact" },
-];
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [active, setActive] = useState("about");
-
-  // Close menu on resize
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) setMenuOpen(false);
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  // Detect active section
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
-          }
-        });
-      },
-      {
-        rootMargin: "-40% 0px -55% 0px",
-      }
-    );
-
-    navItems.forEach((item) => {
-      const el = document.getElementById(item.id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <header className="fixed top-0 left-0 w-full z-50 bg-white dark:bg-neutral-950 shadow-md">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
 
-        {/* Logo */}
-        <img
-          src="/code-bridge.jpeg"
-          alt="CodeBridge Technology"
-          className="h-12 rounded-full border"
-        />
+        {/* Logo + Title */}
+        <div className="flex items-center gap-3">
+          <Code2 className="text-emerald-500" size={28} />
+          <h1 className="text-xl font-bold text-gray-900 dark:text-white">
+            AI Code Reviewer
+          </h1>
+        </div>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
-          {navItems.map((item) => (
-            <a
-                key={item.id}
-                href={`#${item.id}`}
-                className={`
-                    relative font-medium transition-colors
-                    ${active === item.id
-                    ? "text-emerald-500"
-                    : "text-gray-800 dark:text-gray-100 hover:text-emerald-500"
-                    }
-                    after:content-['']
-                    after:absolute after:left-0 after:-bottom-1
-                    after:h-0.5 after:w-full after:rounded-full
-                    after:bg-emerald-500
-                    after:origin-left
-                    after:transition-transform after:duration-300
-                    ${active === item.id
-                    ? "after:scale-x-100"
-                    : "after:scale-x-0 hover:after:scale-x-100"
-                    }
-                `}
-                >
-                {item.label}
-                </a>
-
-          ))}
+        {/* Desktop */}
+        <div className="hidden md:flex items-center gap-6">
+          <span className="text-sm text-gray-500 dark:text-gray-400">
+            Analyze your code instantly
+          </span>
           <ThemeToggle />
-        </nav>
+        </div>
 
         {/* Mobile */}
-        <div className="flex items-center gap-4 md:hidden">
+        <div className="flex items-center gap-3 md:hidden">
           <ThemeToggle />
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="p-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
-          >
-            {menuOpen ? <X size={24} /> : <Menu size={24} />}
+          <button onClick={() => setMenuOpen(!menuOpen)}>
+            {menuOpen ? <X /> : <Menu />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
       {menuOpen && (
-        <div className="md:hidden bg-white dark:bg-neutral-950 shadow-md flex flex-col items-start  py-6 space-y-6">
-          {navItems.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              onClick={() => setMenuOpen(false)}
-              className={`text-lg font-medium ms-5 ${
-                active === item.id
-                  ? "text-emerald-500"
-                  : "text-gray-800 dark:text-gray-100"
-              }`}
-            >
-              {item.label}
-            </a>
-          ))}
+        <div className="md:hidden px-6 pb-4 text-gray-700 dark:text-gray-200">
+          AI-powered code analysis 🚀
         </div>
       )}
     </header>
