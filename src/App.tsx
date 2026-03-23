@@ -13,7 +13,7 @@ export default function App() {
     setResult(null);
 
     try {
-      const res = await fetch("https://convert-chapters-jam-ventures.trycloudflare.com/api/v1/analyze", {
+      const res = await fetch("https://reliability-inputs-domestic-coordination.trycloudflare.com/api/v1/analyze", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
