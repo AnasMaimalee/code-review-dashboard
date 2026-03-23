@@ -59,6 +59,7 @@ export default function App() {
             p-6
             space-y-6
             transition
+            mb-10
           ">
 
             {/* Controls */}
@@ -149,7 +150,7 @@ export default function App() {
             {/* Result */}
             {result && (
               <div className="
-                mt-4 p-5 rounded-xl
+                mt-4 p-5 rounded-xl mb-5
                 bg-white/60 dark:bg-neutral-900/60
                 border border-emerald-400/40 dark:border-emerald-800/40
                 shadow-inner
